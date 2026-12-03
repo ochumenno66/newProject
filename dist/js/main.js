@@ -16,7 +16,27 @@
   \******************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _modules_timer__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./modules/timer */ \"./modules/timer.js\");\n\r\n\r\n(0,_modules_timer__WEBPACK_IMPORTED_MODULE_0__[\"default\"])('31 December 2026');\r\n\n\n//# sourceURL=webpack:///./index.js?\n}");
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _modules_timer__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./modules/timer */ \"./modules/timer.js\");\n/* harmony import */ var _modules_menu__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./modules/menu */ \"./modules/menu.js\");\n/* harmony import */ var _modules_modal__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modules/modal */ \"./modules/modal.js\");\n\r\n\r\n\r\n\r\n(0,_modules_timer__WEBPACK_IMPORTED_MODULE_0__[\"default\"])('31 December 2026');\r\n(0,_modules_menu__WEBPACK_IMPORTED_MODULE_1__[\"default\"])();\r\n(0,_modules_modal__WEBPACK_IMPORTED_MODULE_2__[\"default\"])()\r\n\n\n//# sourceURL=webpack:///./index.js?\n}");
+
+/***/ },
+
+/***/ "./modules/menu.js"
+/*!*************************!*\
+  !*** ./modules/menu.js ***!
+  \*************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\nconst menu = () => {\r\n  const menuBtn = document.querySelector('.menu');\r\n  const menu = document.querySelector('menu');\r\n  const closeBtn = menu.querySelector('.close-btn');\r\n  const menuItems = menu.querySelectorAll('ul>li>a');\r\n\r\n  const handleMenu = () => {\r\n    menu.classList.toggle('active-menu');\r\n  };\r\n\r\n  menuBtn.addEventListener('click', handleMenu);\r\n  closeBtn.addEventListener('click', handleMenu);\r\n  menuItems.forEach((menuItem) =>\r\n    menuItem.addEventListener('click', handleMenu),\r\n  );\r\n};\r\n\r\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (menu);\r\n\n\n//# sourceURL=webpack:///./modules/menu.js?\n}");
+
+/***/ },
+
+/***/ "./modules/modal.js"
+/*!**************************!*\
+  !*** ./modules/modal.js ***!
+  \**************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\nconst modal = () => {\r\n  const bottons = document.querySelectorAll('.popup-btn');\r\n  const modal = document.querySelector('.popup');\r\n  const popupClose = modal.querySelector('.popup-close');\r\n  const popupContent = modal.querySelector('.popup-content');\r\n\r\n  let progress = 0;\r\n  let idAnimation;\r\n\r\n  const animate = () => {\r\n    progress += 0.05;\r\n    popupContent.style.opacity = progress;\r\n    popupContent.style.transform = `scale(${0.8 + 0.2 * progress})`;\r\n    idAnimation = requestAnimationFrame(animate);\r\n\r\n    if (progress >= 1) {\r\n      cancelAnimationFrame(idAnimation);\r\n    }\r\n  };\r\n\r\n  bottons.forEach((btn) => {\r\n    btn.addEventListener('click', () => {\r\n      if (window.innerWidth < 768) {\r\n        modal.style.display = 'block';\r\n        return;\r\n      } else {\r\n        modal.style.display = 'block';\r\n        popupContent.style.opacity = 0;\r\n        popupContent.style.transform = `scale(0.8)`;\r\n        progress = 0;\r\n        idAnimation = requestAnimationFrame(animate);\r\n      }\r\n    });\r\n  });\r\n\r\n  popupClose.addEventListener('click', () => {\r\n    modal.style.display = 'none';\r\n  });\r\n};\r\n\r\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (modal);\r\n\n\n//# sourceURL=webpack:///./modules/modal.js?\n}");
 
 /***/ },
 
