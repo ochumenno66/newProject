@@ -4,4 +4,4 @@ import modal from './modules/modal';
 
 timer('31 December 2026');
 menu();
-modal()
+modal();
