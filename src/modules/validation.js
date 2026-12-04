@@ -10,22 +10,36 @@ const validation = () => {
 
   // текстовые поля
   inputs.forEach((input) => {
-    input.addEventListener('input', (e) => {
-      e.target.value = e.target.value.replace(/[^а-яА-Я\-\s]/gi, '');
+    input.addEventListener('blur', (e) => {
+      e.target.value = e.target.value
+        .replace(/[^а-яА-Я\-\s]/gi, '')
+        .replace(/ {2,}/g, ' ')
+        .replace(/-{2,}/g, '-')
+        .replace(/^[\s\-]+|[\s\-]+$/g, '')
+        .toLowerCase()
+        .replace(/(^|\s)([а-я])/gi, (match, separator, letter) => {
+          return separator + letter.toUpperCase();
+        });
     });
   });
 
   // email поля
   inputsEmail.forEach((input) => {
-    input.addEventListener('input', (e) => {
-      e.target.value = e.target.value.replace(/[^\w\@\-\.\!\~\*\']/gi, '');
+    input.addEventListener('blur', (e) => {
+      e.target.value = e.target.value
+        .replace(/[^\w\@\-\.\!\~\*\']/gi, '')
+        .replace(/-{2,}/g, '-')
+        .replace(/^-+|-+$/g, '');
     });
   });
 
   // номера телефонов
   inputsTel.forEach((input) => {
-    input.addEventListener('input', (e) => {
-      e.target.value = e.target.value.replace(/[^\d\(\)\-]/gi, '');
+    input.addEventListener('blur', (e) => {
+      e.target.value = e.target.value
+        .replace(/[^\d\(\)\-]/gi, '')
+        .replace(/-{2,}/g, '-')
+        .replace(/^-+|-+$/g, '');
     });
   });
 };
