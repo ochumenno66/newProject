@@ -1,20 +1,13 @@
 const menu = () => {
-  const menuBtn = document.querySelector('.menu');
   const menu = document.querySelector('menu');
-  const closeBtn = menu.querySelector('.close-btn');
-  const menuItems = menu.querySelectorAll('ul>li>a');
-  const scrollBtn = document.querySelector('a[href="#service-block"]');
+  const main = document.querySelector('main');
 
   let idAnimation;
 
+  //бургер
   const handleMenu = () => {
     menu.classList.toggle('active-menu');
   };
-
-  scrollBtn.addEventListener('click', () => {
-    const scrollBlock = document.querySelector(scrollBtn.getAttribute('href'));
-    smoothScroll(scrollBlock);
-  });
 
   const smoothScroll = (targetBlock) => {
     const startPosition = window.scrollY;
@@ -37,17 +30,37 @@ const menu = () => {
     idAnimation = requestAnimationFrame(animate);
   };
 
-  menuBtn.addEventListener('click', handleMenu);
-  closeBtn.addEventListener('click', handleMenu);
+  // открытие и прокрутка
+  main.addEventListener('click', (e) => {
+    if (e.target.closest('.menu')) {
+      handleMenu();
+      return;
+    }
 
-  menuItems.forEach((menuItem) =>
-    menuItem.addEventListener('click', () => {
+    const scrollBtn = e.target.closest('a[href="#service-block"]');
+    if (scrollBtn) {
+      const scrollBlock = document.querySelector(
+        scrollBtn.getAttribute('href'),
+      );
+      smoothScroll(scrollBlock);
+    }
+  });
+
+  //закрытие меню и прокрутка
+  menu.addEventListener('click', (e) => {
+    if (e.target.closest('.close-btn')) {
+      handleMenu();
+      return;
+    }
+
+    const menuItem = e.target.closest('ul>li>a');
+
+    if (menuItem) {
       const targetBlock = document.querySelector(menuItem.getAttribute('href'));
-
       handleMenu();
       smoothScroll(targetBlock);
-    }),
-  );
+    }
+  });
 };
 
 export default menu;
