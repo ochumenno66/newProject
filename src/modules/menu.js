@@ -9,6 +9,7 @@ const menu = () => {
     menu.classList.toggle('active-menu');
   };
 
+  //скролл по странице
   const smoothScroll = (targetBlock) => {
     const startPosition = window.scrollY;
     const targetPosition =
@@ -30,8 +31,51 @@ const menu = () => {
     idAnimation = requestAnimationFrame(animate);
   };
 
+  const toggleMenu = () => {
+    document.addEventListener('click', (e) => {
+      //обработчики все
+      if (e.target.closest('.menu')) {
+        handleMenu();
+        return;
+      }
+
+      if (e.target.closest('.close-btn')) {
+        e.preventDefault();
+        handleMenu();
+        return;
+      }
+
+      const menuItem = e.target.closest('menu ul>li>a');
+
+      if (menuItem) {
+        e.preventDefault();
+        const targetBlock = document.querySelector(
+          menuItem.getAttribute('href'),
+        );
+        handleMenu();
+        smoothScroll(targetBlock);
+        return;
+      }
+
+      const scrollBtn = e.target.closest('main a[href="#service-block"]');
+      if (scrollBtn) {
+        e.preventDefault();
+        const scrollBlock = document.querySelector(
+          scrollBtn.getAttribute('href'),
+        );
+        smoothScroll(scrollBlock);
+      }
+
+      if (!e.target.closest('menu') && menu.classList.contains('active-menu')) {
+        menu.classList.remove('active-menu');
+      }
+    });
+  };
+
+  toggleMenu();
+
   // открытие и прокрутка
-  main.addEventListener('click', (e) => {
+  /*main.addEventListener('click', (e) => {
     if (e.target.closest('.menu')) {
       handleMenu();
       return;
@@ -44,10 +88,14 @@ const menu = () => {
       );
       smoothScroll(scrollBlock);
     }
-  });
+
+    if (!e.target.closest('menu') && menu.classList.contains('active-menu')) {
+      menu.classList.remove('active-menu');
+    }
+  });*/
 
   //закрытие меню и прокрутка
-  menu.addEventListener('click', (e) => {
+  /* menu.addEventListener('click', (e) => {
     if (e.target.closest('.close-btn')) {
       handleMenu();
       return;
@@ -60,7 +108,7 @@ const menu = () => {
       handleMenu();
       smoothScroll(targetBlock);
     }
-  });
+  });*/
 };
 
 export default menu;
